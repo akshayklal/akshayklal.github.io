@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/solid.css">
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Akshay Lal" />
+<meta name="description" content="While creating visualizations of large datasets, I noticed that scatterplots with millions of data points take a long time to render. One way to reduce the rendering time is to sample the dataset. However, this raises an interesting question: how do we determine if a scatterplot created using sampled data looks similar to the scatterplot created using the entire dataset? ShapeGrid comparison of a hollow circle and an arc. Sglobal = 56.90% reflects overall structural similarity, Slocal = 27.23% captures fine-grained structural differences, and Sdensity = 18.24% reflects similarities in the density distribution of points in two scatterplots." />
+<meta name="keywords" content="ShapeGrid, Data Visualization, Scatterplots, EuroVis">
+
+
+  <meta property="og:site_name" content="Akshay's Blog"/>
+  <meta property="og:title" content="ShapeGrid at EuroVis 2026"/>
+  <meta property="og:description" content="While creating visualizations of large datasets, I noticed that scatterplots with millions of data points take a long time to render. One way to reduce the rendering time is to sample the dataset. However, this raises an interesting question: how do we determine if a scatterplot created using sampled data looks similar to the scatterplot created using the entire dataset? ShapeGrid comparison of a hollow circle and an arc. Sglobal = 56.90% reflects overall structural similarity, Slocal = 27.23% captures fine-grained structural differences, and Sdensity = 18.24% reflects similarities in the density distribution of points in two scatterplots."/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="/shapegrid-at-eurovis-2026.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-06-15 19:30:00-07:00"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="/author/akshay-lal.html">
+  <meta property="article:section" content="Blog"/>
+  <meta property="article:tag" content="ShapeGrid"/>
+  <meta property="article:tag" content="Data Visualization"/>
+  <meta property="article:tag" content="Scatterplots"/>
+  <meta property="article:tag" content="EuroVis"/>
+  <meta property="og:image" content="">
+
+  <title>Akshay's Blog &ndash; ShapeGrid at EuroVis 2026</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="/">
+      <img src="/theme/img/profile.png" alt="" title="">
+    </a>
+
+    <h1>
+      <a href="/"></a>
+    </h1>
+
+
+
+    <nav>
+      <ul class="list">
+
+
+
+          <li>
+            <a target="_self" href="/" >Home</a>
+          </li>
+          <li>
+            <a target="_self" href="/about-me.html" >About</a>
+          </li>
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-You can add links in your config file"
+           href="#"
+           target="_blank">
+          <i class="fa-brands fa-You can add links in your config file"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-Another social link"
+           href="#"
+           target="_blank">
+          <i class="fa-brands fa-Another social link"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <h1 id="shapegrid-at-eurovis-2026">ShapeGrid at EuroVis 2026</h1>
+    <p>
+      Posted on Mon 15 June 2026 in <a href="/category/blog.html">Blog</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>While creating visualizations of large datasets, I noticed that
+scatterplots with millions of data points take a long time to
+render. One way to reduce the rendering time is to sample the
+dataset. However, this raises an interesting question: how do
+we determine if a scatterplot created using sampled data looks
+similar to the scatterplot created using the entire dataset?</p>
+<p><img alt="shapegrid-comparison.png" src="images/shapegrid-eurovis-2026/shapegrid-comparison.png">
+<em>ShapeGrid comparison of a hollow circle and an arc.
+$S_{\text{global}} = 56.90\%$ reflects overall structural similarity,
+$S_{\text{local}} = 27.23\%$ captures fine-grained structural differences,
+and $S_{\text{density}} = 18.24\%$ reflects similarities in the density
+distribution of points in two scatterplots.</em></p>
+<p>In late 2024, I started working on a method called ShapeGrid
+to compute the similarity between two scatterplots based on
+how humans perceive scatterplot similarity. ShapeGrid overlays
+a grid on a scatterplot and classifies each cell into three categories:</p>
+<ul>
+<li>Occupied: cells that contain data points.</li>
+<li>Inner: empty cells that lie between occupied cells.</li>
+<li>Outer: empty cells that lie outside the scatterplot structure.</li>
+</ul>
+<p>This allows two scatterplots to be compared while retaining
+much of their original visual structure.</p>
+<p>To evaluate ShapeGrid, I conducted a user study involving
+24 pairs of scatterplots and compared the user similarity
+scores against similarity scores generated by ShapeGrid and
+six other scatterplot similarity methods. ShapeGrid had the
+highest Spearman correlation with human similarity scores
+(0.94), followed by Distance Transform (0.86).</p>
+<p>I presented my ShapeGrid research as a poster at EuroVis 2026,
+an international conference on data visualization held in
+Nottingham, UK, from June 8 to June 12, 2026. I also received
+the Best Poster Award at the conference.</p>
+<p><img alt="Receiving the Best Poster Award at EuroVis 2026" src="/images/shapegrid-eurovis-2026/best-poster-award.jpg"></p>
+<p><em>Receiving the Best Poster Award at EuroVis 2026,
+Nottingham, UK, June 12, 2026.</em></p>
+<p>One of the most interesting parts of attending EuroVis was
+getting the opportunity to discuss my research with visualization
+researchers from around the world. I received useful feedback
+on ShapeGrid and also attended several interesting research talks.</p>
+<p>My poster paper, <a href="https://doi.org/10.2312/evpd.20261019">ShapeGrid: A Color-Encoded Grid for Quantifying
+Scatter Plot Similarity</a>,
+is available through the Eurographics Digital Library.</p>
+<p>I would like to thank Professor Eugene Wu from Columbia
+University for his guidance and feedback throughout this
+research.</p>
+<h2>Future Research</h2>
+<p>I am now interested in further exploring how humans perceive
+scatterplot similarity and how factors such as shape,
+orientation, density and sampling influence human similarity
+scores.</p>
+<p><em>This article describes my research and conference experience
+as of June 2026 and was published retrospectively.</em></p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="/tag/shapegrid.html">ShapeGrid</a>
+      <a href="/tag/data-visualization.html">Data Visualization</a>
+      <a href="/tag/scatterplots.html">Scatterplots</a>
+      <a href="/tag/eurovis.html">EuroVis</a>
+    </p>
+  </div>
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy;  </p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Akshay's Blog ",
+  "url" : "",
+  "image": "",
+  "description": ""
+}
+</script>
+</body>
+</html>

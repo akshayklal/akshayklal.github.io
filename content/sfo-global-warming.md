@@ -10,7 +10,7 @@ min and max temperatures have increased by around 3 °F
 over last 70 years. This data clearly shows that global
 warming trends are present in the San Francisco Bay Area.
 
-![Average Annual Max and Min Temperatures at San Francisco International Airport (SFO) from 1946 to 2024](/images/sfo-global-warming.png)
+![Average Annual Max and Min Temperatures at San Francisco International Airport (SFO) from 1946 to 2024](/images/sfo-global-warming/sfo-global-warming.png)
 
 It is interesting to see that the average annual minimum temperature
 has been consistently over 50 °F for the last ten years, however from
@@ -25,7 +25,7 @@ temperatures are increasing, however the average amount of
 rainfall during winters is not changing, as seen in the graph
 below.
 
-![Total winter rainfall at San Francisco International Airport (SFO) from 1946 to 2024](/images/sfo-rain.png)
+![Total winter rainfall at San Francisco International Airport (SFO) from 1946 to 2024](/images/sfo-global-warming/sfo-rain.png)
 
 The trend line, in the graph above, shows the average amount of
 rainfall during winter seasons have remained the same over the years.
@@ -36,7 +36,7 @@ The graph below shows concentration of particulate matter with a diameter
 of 2.5 micrometers or less (PM2.5). The peaks in the graph correspond to
 large forest fires which have affected the San Francisco Bay Area.
 
-![San Francisco Air Quality from 2016 to 2024](/images/san-francisco-pm2.5.png)
+![San Francisco Air Quality from 2016 to 2024](/images/sfo-global-warming/san-francisco-pm2.5.png)
 
 * The peak in October 2017 corresponds to the Tubbs Fire which burned around 36000
 acres.

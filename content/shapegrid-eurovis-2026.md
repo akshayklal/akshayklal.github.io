@@ -67,6 +67,3 @@ I am now interested in further exploring how humans perceive
 scatterplot similarity and how factors such as shape,
 orientation, density and sampling influence human similarity
 scores.
-
-*This article describes my research and conference experience
-as of June 2026 and was published retrospectively.*

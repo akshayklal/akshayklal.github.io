@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/solid.css">
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Akshay Lal" />
+<meta name="description" content="Erckenbrack Park Beach in Foster City has repeatedly been ranked among the most polluted beaches in California due to elevated bacterial levels. I am exploring the development of an autonomous environmental monitoring boat to collect and map water quality measurements across Foster City Lagoon. Aerial view of Foster City Lagoon, with Erckenbrack Park Beach in the foreground." />
+<meta name="keywords" content="Environmental Monitoring, Water Quality, Foster City, ESP32, Data Visualization, Autonomous Navigation">
+
+
+  <meta property="og:site_name" content="Akshay's Blog"/>
+  <meta property="og:title" content="Building an Environmental Monitoring Boat"/>
+  <meta property="og:description" content="Erckenbrack Park Beach in Foster City has repeatedly been ranked among the most polluted beaches in California due to elevated bacterial levels. I am exploring the development of an autonomous environmental monitoring boat to collect and map water quality measurements across Foster City Lagoon. Aerial view of Foster City Lagoon, with Erckenbrack Park Beach in the foreground."/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="/building-an-environmental-monitoring-boat.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-11-29 00:00:00-08:00"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="/author/akshay-lal.html">
+  <meta property="article:section" content="Blog"/>
+  <meta property="article:tag" content="Environmental Monitoring"/>
+  <meta property="article:tag" content="Water Quality"/>
+  <meta property="article:tag" content="Foster City"/>
+  <meta property="article:tag" content="ESP32"/>
+  <meta property="article:tag" content="Data Visualization"/>
+  <meta property="article:tag" content="Autonomous Navigation"/>
+  <meta property="og:image" content="">
+
+  <title>Akshay's Blog &ndash; Building an Environmental Monitoring Boat</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="/">
+      <img src="/theme/img/profile.png" alt="" title="">
+    </a>
+
+    <h1>
+      <a href="/"></a>
+    </h1>
+
+
+
+    <nav>
+      <ul class="list">
+
+
+
+          <li>
+            <a target="_self" href="/" >Home</a>
+          </li>
+          <li>
+            <a target="_self" href="/about-me.html" >About</a>
+          </li>
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-You can add links in your config file"
+           href="#"
+           target="_blank">
+          <i class="fa-brands fa-You can add links in your config file"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-Another social link"
+           href="#"
+           target="_blank">
+          <i class="fa-brands fa-Another social link"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <h1 id="building-an-environmental-monitoring-boat">Building an Environmental Monitoring Boat</h1>
+    <p>
+      Posted on Sun 29 November 2026 in <a href="/category/blog.html">Blog</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Erckenbrack Park Beach in Foster City is less than half a mile from my home.
+Although the beach and the surrounding lagoon look relatively clean,
+Erckenbrack Park has repeatedly been ranked among the most polluted beaches
+in California due to elevated bacterial levels. In its
+<a href="https://healthebay.org/annual-beach-and-river-report-cards-2025-2026/">2025–2026 Beach Report Card</a>,
+Heal the Bay ranked the beach third on its Beach Bummers list, based on
+bacterial pollution during summer dry weather. Droppings from Canada geese
+have been identified as a contributing factor, as reported by the
+<a href="https://www.sfchronicle.com/bayarea/article/Concerns-over-goose-poop-may-lead-this-Bay-Area-17179156.php">San Francisco Chronicle</a>
+and <a href="https://abc7news.com/post/foster-city-tackle-geese-poop-problem-scaring-away-birds-drones-lasers-dogs/17581744/">ABC7 News</a>.
+This prompted me to explore the development of an autonomous environmental
+monitoring boat to collect and map water quality measurements across Foster
+City Lagoon.</p>
+<p><img alt="Aerial view of Foster City Lagoon and Erckenbrack Park Beach" src="/images/monitoring-boat/foster-city-lagoon.jpg"></p>
+<p><em>Aerial view of Foster City Lagoon, with Erckenbrack Park Beach in the foreground.</em></p>
+<p>My interest in environmental issues began in elementary school when wildfire
+smoke caused school closures and Foster City began raising its levees to
+protect against rising sea levels. These experiences eventually led to my
+analysis of historical climate data from the San Francisco Bay Area, which
+in turn led to research in data sampling,
+<a href="/shapegrid-at-eurovis-2026.html">scatterplot similarity</a> and human perception
+of scatterplot similarity, as well as the development of
+<a href="/introducing-climatepatternsapp.html">ClimatePatterns.app</a>.</p>
+<p>While my previous environmental work has involved analyzing and visualizing
+publicly available data, this project will involve designing and building a
+system to collect environmental data directly.</p>
+<h2>Boat Design</h2>
+<p>I plan to use a commercially available GPS-enabled remote-controlled bait
+boat as the base platform. An ESP32-S3 microcontroller will interface with
+environmental sensors, a GPS receiver and a microSD card for onboard data
+storage. A separate USB power bank will power the data collection system.</p>
+<p>The initial version will use a waterproof DS18B20 temperature sensor to
+record water temperature along with GPS coordinates and timestamps. I plan
+to extend the system to measure other water quality parameters, including
+pH, dissolved oxygen, electrical conductivity and turbidity.</p>
+<p>Initially, the boat will be operated remotely while I test the data collection
+system. Eventually, I would like the boat to navigate autonomously along
+GPS-defined sampling routes. This will require investigating how to integrate
+programmable navigation with the boat's existing motor control system.</p>
+<h2>Water Quality Mapping</h2>
+<p>The collected measurements will be used to generate spatial visualizations
+showing how water quality varies across different parts of the lagoon.</p>
+<p>Although the proposed sensors cannot directly measure bacterial contamination,
+it would be interesting to explore relationships between these environmental
+measurements and bacterial levels obtained through laboratory testing.</p>
+<p>I am also interested in exploring how a large water body can be characterized
+using a relatively small number of strategically selected sampling locations
+while minimizing the distance traveled by the boat. This connects to my earlier
+research in data sampling, but in the context of collecting environmental
+measurements rather than sampling an existing dataset.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="/tag/environmental-monitoring.html">Environmental Monitoring</a>
+      <a href="/tag/water-quality.html">Water Quality</a>
+      <a href="/tag/foster-city.html">Foster City</a>
+      <a href="/tag/esp32.html">ESP32</a>
+      <a href="/tag/data-visualization.html">Data Visualization</a>
+      <a href="/tag/autonomous-navigation.html">Autonomous Navigation</a>
+    </p>
+  </div>
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy;  </p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Akshay's Blog ",
+  "url" : "",
+  "image": "",
+  "description": ""
+}
+</script>
+</body>
+</html>

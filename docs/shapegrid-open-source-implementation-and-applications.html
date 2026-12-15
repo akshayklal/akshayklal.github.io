@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="HandheldFriendly" content="True" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="/theme/stylesheet/style.min.css">
+
+
+    <link id="pygments-light-theme" rel="stylesheet" type="text/css"
+          href="/theme/pygments/github.min.css">
+
+
+
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/fontawesome.css">
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/brands.css">
+  <link rel="stylesheet" type="text/css" href="/theme/font-awesome/css/solid.css">
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<meta name="author" content="Akshay Lal" />
+<meta name="description" content="Following my ShapeGrid research presented at EuroVis 2026, I released ShapeGrid as an open-source Python package. The software includes interactive demonstrations of three applications: measuring scatterplot similarity, highlighting differences between scatterplots, and monitoring visual changes as large datasets are progressively loaded. Scatterplot differencing using ShapeGrid. Red cells identify regions occupied in only one of the two scatterplots." />
+<meta name="keywords" content="ShapeGrid, Data Visualization, Scatterplots, Python, Open Source, Progressive Visualization">
+
+
+  <meta property="og:site_name" content="Akshay's Blog"/>
+  <meta property="og:title" content="ShapeGrid: Open-Source Implementation and Applications"/>
+  <meta property="og:description" content="Following my ShapeGrid research presented at EuroVis 2026, I released ShapeGrid as an open-source Python package. The software includes interactive demonstrations of three applications: measuring scatterplot similarity, highlighting differences between scatterplots, and monitoring visual changes as large datasets are progressively loaded. Scatterplot differencing using ShapeGrid. Red cells identify regions occupied in only one of the two scatterplots."/>
+  <meta property="og:locale" content="en_US"/>
+  <meta property="og:url" content="/shapegrid-open-source-implementation-and-applications.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="article:published_time" content="2026-12-14 00:00:00-08:00"/>
+  <meta property="article:modified_time" content=""/>
+  <meta property="article:author" content="/author/akshay-lal.html">
+  <meta property="article:section" content="Blog"/>
+  <meta property="article:tag" content="ShapeGrid"/>
+  <meta property="article:tag" content="Data Visualization"/>
+  <meta property="article:tag" content="Scatterplots"/>
+  <meta property="article:tag" content="Python"/>
+  <meta property="article:tag" content="Open Source"/>
+  <meta property="article:tag" content="Progressive Visualization"/>
+  <meta property="og:image" content="">
+
+  <title>Akshay's Blog &ndash; ShapeGrid: Open-Source Implementation and Applications</title>
+
+
+</head>
+<body class="light-theme">
+
+<aside>
+  <div>
+    <a href="/">
+      <img src="/theme/img/profile.png" alt="" title="">
+    </a>
+
+    <h1>
+      <a href="/"></a>
+    </h1>
+
+
+
+    <nav>
+      <ul class="list">
+
+
+
+          <li>
+            <a target="_self" href="/" >Home</a>
+          </li>
+          <li>
+            <a target="_self" href="/about-me.html" >About</a>
+          </li>
+      </ul>
+    </nav>
+
+    <ul class="social">
+      <li>
+        <a class="sc-You can add links in your config file"
+           href="#"
+           target="_blank">
+          <i class="fa-brands fa-You can add links in your config file"></i>
+        </a>
+      </li>
+      <li>
+        <a class="sc-Another social link"
+           href="#"
+           target="_blank">
+          <i class="fa-brands fa-Another social link"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</aside>
+  <main>
+
+
+<article class="single">
+  <header>
+      
+    <h1 id="shapegrid-open-source-implementation-and-applications">ShapeGrid: Open-Source Implementation and Applications</h1>
+    <p>
+      Posted on Mon 14 December 2026 in <a href="/category/blog.html">Blog</a>
+
+    </p>
+  </header>
+
+
+  <div>
+    <p>Following my <a href="/shapegrid-at-eurovis-2026.html">ShapeGrid research presented at EuroVis 2026</a>,
+I released ShapeGrid as an open-source Python package. The software includes
+interactive demonstrations of three applications: measuring scatterplot
+similarity, highlighting differences between scatterplots, and monitoring
+visual changes as large datasets are progressively loaded.</p>
+<h2>Open-Source Python Package</h2>
+<p>ShapeGrid is available under the MIT License on
+<a href="https://github.com/akshayklal/shapegrid">GitHub</a> and can be installed
+from <a href="https://pypi.org/project/shapegrid/">PyPI</a> using Python 3.10 or later:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>shapegrid
+</code></pre></div>
+
+<p>The interactive demonstrations can be run by cloning the GitHub repository
+and installing its dependencies:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/akshayklal/shapegrid.git
+<span class="nb">cd</span><span class="w"> </span>shapegrid
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+
+<h2>Scatterplot Similarity</h2>
+<p>ShapeGrid represents a scatterplot using a regular grid that distinguishes
+occupied cells, inner space and outer space. Occupied cells are further
+classified into density levels. Comparing corresponding grid cells produces
+three complementary similarity scores.</p>
+<p><img alt="ShapeGrid similarity scoring demonstration" src="/images/shapegrid-applications/scoring-demo.png"></p>
+<p><em>ShapeGrid comparison of a hollow circle and an arc.
+S<sub>global</sub> = 56.90% reflects overall structural similarity,
+S<sub>local</sub> = 27.23% captures fine-grained structural differences,
+and S<sub>density</sub> = 18.24% reflects similarities in the density
+distribution of points in two scatterplots.</em></p>
+<p>The scores provide different perspectives on visual similarity. For example,
+the hollow circle and arc share some structure, but differ substantially in
+their shape and distribution of points. These scores can also be used to rank
+scatterplots and retrieve visually similar plots from a collection.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>shapegrid.scoring<span class="w"> </span>synthetic
+python<span class="w"> </span>-m<span class="w"> </span>shapegrid.scoring<span class="w"> </span>aml
+</code></pre></div>
+
+<h2>Scatterplot Differencing</h2>
+<p>While a numerical similarity score tells us how similar two scatterplots
+are, it does not directly show where they differ. I extended the visualization
+of ShapeGrid to highlight these regions. Cells containing points in only one
+scatterplot are shown in red, while the remaining cells preserve the colors
+of the reference ShapeGrid.</p>
+<p><img alt="ShapeGrid differencing of synthetic scatterplots" src="/images/shapegrid-applications/differencing-synthetic.png"></p>
+<p><em>Comparison of a hollow circle and a hollow ellipse. Red cells highlight
+regions of structural difference, particularly along the upper and lower
+parts of the circle. S<sub>global</sub> = 66.45%, S<sub>local</sub> = 39.21%,
+and S<sub>density</sub> = 18.46%.</em></p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>shapegrid.differencing<span class="w"> </span>synthetic
+</code></pre></div>
+
+<h3>Biomedical Example: Acute Myeloid Leukemia</h3>
+<p>I also explored scatterplot differencing using the FlowCAP-II AML dataset,
+which contains flow cytometry measurements from individuals with and without
+acute myeloid leukemia (AML). The scatterplots below show measurements of
+CD45 and CD34, two protein markers used to characterize blood cells.</p>
+<p><img alt="ShapeGrid differencing of healthy and AML blood cell distributions" src="/images/shapegrid-applications/differencing-aml.png"></p>
+<p><em>Comparison of a non-AML sample (healthy-0030) and an AML sample (aml-0174).
+The differencing visualization highlights regions where the cell distributions
+have different occupancy patterns. S<sub>global</sub> = 75.11%,
+S<sub>local</sub> = 51.10%, and S<sub>density</sub> = 29.09%.</em></p>
+<p>In addition to comparing individual samples, I applied ShapeGrid to all
+359 subjects in the dataset (316 non-AML and 43 AML), resulting in 64,261
+unique pairwise comparisons. The mean similarity scores were:</p>
+<table>
+<thead>
+<tr>
+<th>Comparison group</th>
+<th style="text-align: right;">Pairs</th>
+<th style="text-align: right;">Global</th>
+<th style="text-align: right;">Local</th>
+<th style="text-align: right;">Density</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-AML–Non-AML</td>
+<td style="text-align: right;">49,770</td>
+<td style="text-align: right;">79.06%</td>
+<td style="text-align: right;">59.42%</td>
+<td style="text-align: right;">41.03%</td>
+</tr>
+<tr>
+<td>Non-AML–AML</td>
+<td style="text-align: right;">13,588</td>
+<td style="text-align: right;">72.63%</td>
+<td style="text-align: right;">52.15%</td>
+<td style="text-align: right;">29.04%</td>
+</tr>
+<tr>
+<td>AML–AML</td>
+<td style="text-align: right;">903</td>
+<td style="text-align: right;">70.30%</td>
+<td style="text-align: right;">51.47%</td>
+<td style="text-align: right;">26.66%</td>
+</tr>
+</tbody>
+</table>
+<p>The comparisons used common axis limits of 0–1023, a marker size of
+3 points squared and a 72 × 72 grid. Local and density scores were averaged
+across both comparison directions.</p>
+<p>The non-AML samples were more similar to one another on average than the
+AML samples were to one another, suggesting greater variability in the cell
+distributions of the AML group. This is an exploratory analysis of the
+selected measurements, not a validated diagnostic method. The repository
+includes individual comparison examples, but not the full dataset or the
+large-scale analysis script.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>shapegrid.differencing<span class="w"> </span>aml
+</code></pre></div>
+
+<h2>Progressive Visualization of Large Datasets</h2>
+<p>One of the original motivations for developing ShapeGrid was to determine
+whether a scatterplot created from a subset of a large dataset looks similar
+to one created using more data. During progressive visualization, data is
+incorporated incrementally so that users can begin exploring a plot before
+the entire dataset has been processed.</p>
+<p>I developed a demonstration that compares successive versions of a
+scatterplot using ShapeGrid. Along with the global similarity score, the
+application tracks the visual change rate, calculated by dividing
+100 − S<sub>global</sub> by the number of additional rows loaded, expressed
+in millions. As the scatterplot stabilizes, successive similarity scores
+should approach 100% and the visual change rate should approach zero.</p>
+<p><img alt="Progressive visualization of 2024 NYC yellow taxi trips" src="/images/shapegrid-applications/progressive-demo.png"></p>
+<p><em>Progressive visualization of 41,169,720 NYC yellow taxi trips from 2024,
+loaded in randomized order. The scatterplots show trip distance and fare
+amount. The bottom charts track visual change per million additional rows
+and similarity between consecutive visualization steps. The final step
+has a global similarity score of 99.96%.</em></p>
+<p>The example illustrates how the visual structure becomes increasingly
+stable as more data is loaded. A sustained period of high similarity and
+low visual change could help determine when further processing provides
+little visible benefit. However, similarity between consecutive steps does
+not guarantee that later data will not introduce new structures, particularly
+when records arrive in chronological or otherwise non-random order.</p>
+<p>The progressive visualization demonstration also supports approximately
+30 million stars from the Gaia astronomical catalog, chronological NYC taxi
+records and approximately 4.8 million earthquake records from USGS.
+The larger datasets are downloaded automatically on first use.</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>shapegrid.progressive<span class="w"> </span>gaia
+python<span class="w"> </span>-m<span class="w"> </span>shapegrid.progressive<span class="w"> </span>ny-taxi-randomized
+python<span class="w"> </span>-m<span class="w"> </span>shapegrid.progressive<span class="w"> </span>ny-taxi-timeseries
+python<span class="w"> </span>-m<span class="w"> </span>shapegrid.progressive<span class="w"> </span>earthquakes
+</code></pre></div>
+
+<h2>Source Code and Research Paper</h2>
+<p>The source code, demonstration instructions and additional dataset details
+are available in the <a href="https://github.com/akshayklal/shapegrid">ShapeGrid GitHub repository</a>.
+The underlying similarity metric and its perceptual evaluation are described
+in the EuroVis 2026 paper,
+<a href="https://doi.org/10.2312/evpd.20261019">ShapeGrid: A Color-Encoded Grid for Quantifying Scatter Plot Similarity</a>.</p>
+  </div>
+  <div class="tag-cloud">
+    <p>
+      <a href="/tag/shapegrid.html">ShapeGrid</a>
+      <a href="/tag/data-visualization.html">Data Visualization</a>
+      <a href="/tag/scatterplots.html">Scatterplots</a>
+      <a href="/tag/python.html">Python</a>
+      <a href="/tag/open-source.html">Open Source</a>
+      <a href="/tag/progressive-visualization.html">Progressive Visualization</a>
+    </p>
+  </div>
+
+
+
+
+
+
+</article>
+
+<footer>
+<p>&copy;  </p>
+<p>
+Built with <a href="http://getpelican.com" target="_blank">Pelican</a> using <a href="http://bit.ly/flex-pelican" target="_blank">Flex</a> theme
+</p></footer>  </main>
+
+<script type="application/ld+json">
+{
+  "@context" : "http://schema.org",
+  "@type" : "Blog",
+  "name": " Akshay's Blog ",
+  "url" : "",
+  "image": "",
+  "description": ""
+}
+</script>
+</body>
+</html>

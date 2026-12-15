@@ -14,9 +14,9 @@ similar to the scatterplot created using the entire dataset?
 
 ![shapegrid-comparison.png](images/shapegrid-eurovis-2026/shapegrid-comparison.png)
 *ShapeGrid comparison of a hollow circle and an arc.
-$S_{\text{global}} = 56.90\%$ reflects overall structural similarity,
-$S_{\text{local}} = 27.23\%$ captures fine-grained structural differences,
-and $S_{\text{density}} = 18.24\%$ reflects similarities in the density
+S<sub>global</sub> = 56.90% reflects overall structural similarity,
+S<sub>local</sub> = 27.23% captures fine-grained structural differences,
+and S<sub>density</sub> = 18.24% reflects similarities in the density
 distribution of points in two scatterplots.*
 
 In late 2024, I started working on a method called ShapeGrid
